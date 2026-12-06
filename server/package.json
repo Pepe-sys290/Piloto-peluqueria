@@ -1,0 +1,14 @@
+{
+  "name": "raiz-piloto-server",
+  "version": "1.0.0",
+  "description": "Servidor del piloto: web, agente de citas y panel de la peluquería",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "private": true
+}
