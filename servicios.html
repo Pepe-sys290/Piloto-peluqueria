@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios y precios · Raíz · Peluquería en Ruzafa, Valencia</title>
+<meta name="title-en" content="Services & prices · Raíz · Hair salon in Ruzafa, Valencia">
+<meta name="description" content="Precios y duración de todos los servicios de Raíz: cortes, color sin amoníaco, balayage, tratamientos, recogidos, novias y barbería en Ruzafa (Valencia). Pide cita online.">
+<link rel="canonical" href="https://www.raizestudio.example/servicios.html">
+<meta property="og:title" content="Servicios y precios · Raíz">
+<meta property="og:image" content="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&q=75&w=1200">
+<meta name="theme-color" content="#f7f2ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%232b2130'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='%23e9b8c6' font-family='Georgia,serif' font-style='italic'%3Er%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-servicios">
+<a class="skip" href="#secView" data-en="Skip to services">Saltar a los servicios</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Raíz · Estudio de peluquería"><span class="brand-mark" aria-hidden="true">r</span><span class="brand-name">Raíz<small data-en="hair studio">estudio de peluquería</small></span></a>
+    <nav id="menuNav" aria-label="Principal">
+      <a href="servicios.html" aria-current="page" data-en="Services &amp; prices">Servicios y precios</a>
+      <a href="index.html#equipo" data-en="Team">Equipo</a>
+      <a href="index.html#trabajos" data-en="Our work">Trabajos</a>
+      <a href="index.html#faq" data-en="FAQ">Preguntas</a>
+      <a href="index.html#contacto" data-en="Visit us">Dónde estamos</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <a class="btn btn-sm" href="index.html#cita"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span data-en="Book">Pedir cita</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow" data-en="Raíz · Ruzafa">Raíz · Ruzafa</p>
+        <h1 data-en="Services <em>&amp; prices</em>">Servicios <em>y precios</em></h1>
+        <p class="lead" data-en="Every service with its price and how long it takes. Colour and highlights show a 'from' price: it depends on length and your starting point. Tap 'Book' on any service and the assistant will find you a slot.">Cada servicio con su precio y lo que dura. En color y mechas indicamos precio «desde»: depende del largo y del punto de partida. Pulsa «Reservar» en cualquier servicio y el asistente te busca hueco.</p>
+      </div>
+      <div class="page-hero-aside">
+        <a class="btn" href="index.html#cita" data-en="Book an appointment">Pedir cita</a>
+        <button class="btn btn-ghost" type="button" id="printBtn"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg><span data-en="Download price list (PDF)">Descargar precios (PDF)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="svc-bar" id="svcBar">
+    <div class="wrap">
+      <nav class="sec-tabs" id="secTabs" aria-label="Categorías de servicios" data-en-label="Service categories"></nav>
+      <div class="svc-tools">
+        <label class="search"><span class="sr" data-en="Search services">Buscar servicios</span><input id="svcSearch" type="search" placeholder="Buscar: rizos, barba, canas…" data-en-ph="Search: curls, beard, grey…"></label>
+        <div class="chips" id="tagChips" role="group" aria-label="Filtros" data-en-label="Filters"></div>
+        <button type="button" class="link-btn" id="clearFilters" hidden data-en="Clear filters">Quitar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap svc-main">
+    <div id="secView" class="sec-view" aria-live="polite" tabindex="-1"></div>
+    <nav class="sec-pager" id="secPager" aria-label="Cambiar de categoría" data-en-label="Change category"></nav>
+    <p class="note" data-en="Prices include VAT. Durations are approximate and include styling. If you have an allergy or sensitivity, tell us when booking. First colour with us: skin test 48 h before (free). Photos are illustrative.">Precios con IVA incluido. Las duraciones son aproximadas e incluyen el peinado. Si tienes alguna alergia o sensibilidad, dínoslo al pedir cita. Primera vez que te tiñes con nosotros: prueba de sensibilidad 48 h antes (gratis). Fotos orientativas.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">r</span><span class="brand-name">Raíz<small data-en="hair studio">estudio de peluquería</small></span></a>
+      <p class="small">Carrer de Sueca, 18 · 46006 Valencia<br><a class="js-tel" href="tel:+34961000000">961 00 00 00</a></p></div>
+    <div><strong data-en="Sitemap">Mapa del sitio</strong>
+      <a href="index.html" data-en="Home">Inicio</a><a href="servicios.html" data-en="Services &amp; prices">Servicios y precios</a><a href="index.html#cita" data-en="Book">Pedir cita</a><a href="index.html#contacto" data-en="Visit us">Dónde estamos</a></div>
+    <div><strong data-en="Legal">Legal</strong>
+      <a href="aviso-legal.html" data-en="Legal notice">Aviso legal</a><a href="privacidad.html" data-en="Privacy policy">Política de privacidad</a><a href="cookies.html" data-en="Cookie policy">Política de cookies</a></div>
+    <div><strong data-en="Follow us">Síguenos</strong><div class="socials js-socials"></div></div>
+  </div>
+  <p class="copy small">© <span class="js-year"></span> Raíz · <span data-en="Website with sample content (fictitious data).">Web con contenido de ejemplo (datos ficticios).</span></p>
+</footer>
+
+<!-- Versión para imprimir / PDF: solo se ve al imprimir -->
+<div id="printList" class="print-list"></div>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/servicios.js"></script>
+</body>
+</html>
