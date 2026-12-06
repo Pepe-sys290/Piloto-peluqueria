@@ -3,6 +3,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import * as S from "./store.mjs";
 import { chat, PROVIDER, AGENT_LABEL } from "./agent.mjs";
@@ -11,6 +12,24 @@ import { vozRoute, vozEnabled } from "./voz.mjs";
 
 const PORT = +process.env.PORT || 5173;
 const PIN = process.env.PANEL_PIN || "1234";
+const PUBLIC = process.env.NODE_ENV === "production" || !!process.env.RENDER; // servidor en internet
+
+/* ---------- Límites de uso (el servidor público gasta saldo de IA y protege el PIN) ---------- */
+// IP real del cliente detrás del proxy del hosting
+const clientIp = (req) => String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+const hits = new Map(); // clave -> marcas de tiempo
+setInterval(() => { const lim = Date.now() - 3600e3; for (const [k, v] of hits) { const f = v.filter((t) => t > lim); f.length ? hits.set(k, f) : hits.delete(k); } }, 600e3).unref();
+// true si ya se superó "max" usos de "key" en los últimos "ms"
+function overLimit(key, max, ms, count = false) {
+  const now = Date.now(), list = (hits.get(key) || []).filter((t) => t > now - ms);
+  const over = list.length >= max;
+  if (count) { list.push(now); }
+  hits.set(key, list);
+  return over;
+}
+const CHAT_PER_IP = +process.env.CHAT_LIMIT_PER_IP || 40;        // mensajes por IP cada 10 min
+const CHAT_PER_DAY = +process.env.CHAT_LIMIT_PER_DAY || 1000;    // mensajes en total cada 24 h (tope de gasto)
+const pinEq = (a, b) => { const x = Buffer.from(String(a || "")), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".json": "application/json",
   ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon" };
 
@@ -76,6 +95,9 @@ async function api(req, res, url) {
   const p = url.pathname, m = req.method;
 
   if (p === "/api/chat" && m === "POST") {
+    const ip = clientIp(req);
+    if (overLimit("chat:" + ip, CHAT_PER_IP, 600e3, true)) return send(res, 429, { error: "Has enviado muchos mensajes seguidos. Espera unos minutos o llámanos." });
+    if (overLimit("chat:total", CHAT_PER_DAY, 86400e3, true)) return send(res, 429, { error: "El asistente ha alcanzado su límite de hoy. Llámanos o escríbenos por WhatsApp." });
     const b = await body(req);
     if (!b.sessionId || !String(b.mensaje || "").trim()) return send(res, 400, { error: "Falta el mensaje" });
     try { return send(res, 200, await chat("web:" + String(b.sessionId).slice(0, 64), b.mensaje, { canal: "web" })); }
@@ -99,7 +121,9 @@ async function api(req, res, url) {
   }
 
   if (!p.startsWith("/api/panel/")) return send(res, 404, { error: "No existe" });
-  if (req.headers["x-panel-pin"] !== PIN) return send(res, 401, { error: "PIN incorrecto" });
+  const ipKey = "pin:" + clientIp(req);
+  if (overLimit(ipKey, 8, 15 * 60e3)) return send(res, 429, { error: "Demasiados intentos con PIN incorrecto. Espera 15 minutos." });
+  if (!pinEq(req.headers["x-panel-pin"], PIN)) { overLimit(ipKey, 8, 15 * 60e3, true); return send(res, 401, { error: "PIN incorrecto" }); }
   const d = S.load(), r = p.slice("/api/panel/".length).split("/");
 
   if (r[0] === "login") return send(res, 200, { ok: true });
@@ -217,6 +241,7 @@ function serveStatic(req, res, url) {
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
+  if (url.pathname === "/healthz") { res.writeHead(200, { "Content-Type": "text/plain" }); return res.end("ok"); } // para el control de salud del hosting
   try {
     if (await whatsappRoute(req, res, url)) return;
     if (await vozRoute(req, res, url)) return;
@@ -228,6 +253,7 @@ http.createServer(async (req, res) => {
   }
 }).listen(PORT, () => {
   console.log(`Raíz · piloto en http://localhost:${PORT}  (panel: http://localhost:${PORT}/panel, PIN ${PIN === "1234" ? "1234 (cámbialo con PANEL_PIN)" : "configurado"})`);
+  if (PUBLIC && PIN === "1234") console.log("⚠️  AVISO: servidor público con el PIN de demostración (1234). Define PANEL_PIN antes de compartir el enlace.");
   console.log("Agente: " + AGENT_LABEL);
   console.log("Teléfono (ElevenLabs): " + (vozEnabled() ? "herramientas activas en /api/voz/*" : "desactivado (falta VOICE_TOOLS_KEY en .env)"));
   console.log("WhatsApp: " + (whatsappEnabled() ? "activo (webhook en /webhook/whatsapp)" : "desactivado (faltan WHATSAPP_* en .env)"));

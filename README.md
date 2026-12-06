@@ -103,7 +103,7 @@ Guía paso a paso en [docs/elevenlabs.md](docs/elevenlabs.md). El texto del agen
 **Limitaciones de esta versión preliminar:** el PIN del panel no es un sistema de usuarios real; las conversaciones del chat y de WhatsApp viven en memoria y se pierden al reiniciar el servidor; la base de datos es un JSON (vale para la demo, no para producción); no envía recordatorios automáticos de cita.
 
 ## Desplegar
-El chat, el panel y WhatsApp necesitan el servidor Node (Render, Railway, Fly.io, un VPS…). La clave de la IA va solo en el servidor, nunca en la web. Después cambia el dominio en `web/index.html`, `web/servicios.html`, `web/robots.txt` y `web/sitemap.xml`.
+El chat, el panel y WhatsApp necesitan el servidor Node. Guía paso a paso para publicarlo en **Render** (con `render.yaml` ya preparado): [docs/despliegue.md](docs/despliegue.md). La clave de la IA va solo en el servidor, nunca en la web. En servidor público el chat tiene límites de uso (por persona y diarios) y el panel se bloquea tras varios PIN incorrectos. Después cambia el dominio en `web/index.html`, `web/servicios.html`, `web/robots.txt` y `web/sitemap.xml`.
 
 ## Pendiente antes de publicar
 - [ ] Fotos reales del salón, del equipo y de trabajos (mínimo 1600 px, optimizadas a WebP) y logo.
